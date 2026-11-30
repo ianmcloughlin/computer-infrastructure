@@ -11,11 +11,11 @@ name: Run stocks.py and push changes
 # 'on' defines what events cause this workflow to run.
 on:
   workflow_dispatch:  # Allows a manual run from the GitHub Actions UI (useful for testing).
-  # schedule:
+  schedule:
     # Cron syntax: minute hour day-of-month month day-of-week
     # "0 10 * * 6" means: at 10:00 UTC every Saturday.
     # Reference: https://crontab.guru/#0_10_*_*_6
-  #  - cron: "0 10 * * 6"
+    - cron: "0 10 * * 6"
 
 # --- Repository permissions ---
 # By default, the GITHUB_TOKEN only has read access; we need write access
@@ -38,7 +38,7 @@ jobs:
       # Step 1: Check out the repository contents onto the runner.
       # Without this, the runner has no access to our code.
       - name: Checkout repository
-        uses: actions/checkout@v6   # v6 is the current stable release (updated from v4)
+        uses: actions/checkout@v7   # v7 is the current stable release
         with:
           token: ${{ secrets.GITHUB_TOKEN }}  # Built-in token; no manual secret setup needed.
           fetch-depth: 0                      # Fetch the full git history, not just the latest
@@ -48,7 +48,7 @@ jobs:
       # The runner has Python pre-installed, but pinning the version avoids
       # unexpected behaviour if GitHub updates its default.
       - name: Set up Python
-        uses: actions/setup-python@v6   # v6 is the current stable release (updated from v5)
+        uses: actions/setup-python@v7   # v6 is the current stable release (updated from v5)
         with:
           python-version: "3.x"   # "3.x" resolves to the latest stable Python 3 release.
                                   # Pin to e.g. "3.12" for fully reproducible builds.
